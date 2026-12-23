@@ -1,16 +1,16 @@
 # bug-bounty
 
-An open-ended Agent Skill for authorized security reviews. It helps an AI agent understand a security task, inspect the supplied target, validate real findings, explain the impact, and fix confirmed issues when the user explicitly authorizes changes.
+An open-ended Agent Skill for authorized bug finding and fixing. It helps an AI agent understand a task, inspect the supplied target, validate real findings, explain impact, and fix confirmed issues when the user explicitly authorizes changes. Security vulnerabilities are included, but the review is not limited to security.
 
-It is designed for codebases, APIs, services, configurations, infrastructure, and other technical targets. The user describes the work in ordinary language; the skill does not require a fixed list of vulnerability keywords or command modes.
+It is designed for codebases, APIs, services, configurations, infrastructure, and other technical targets. It can investigate functional, logic, data, integration, UI, performance, reliability, compatibility, configuration, and security bugs. The user describes the work in ordinary language; the skill does not require a fixed list of vulnerability keywords or command modes.
 
 ## What it does
 
-The skill gives the agent a repeatable security-review process:
+The skill gives the agent a repeatable bug-review process:
 
 1. Understand the target and the requested investigation.
 2. Confirm authorization, scope, environment, and safety limits.
-3. Map the relevant attack surface, trust boundaries, and data flows.
+3. Map relevant user flows, integrations, data flows, and security boundaries.
 4. Investigate the implementation and evidence instead of guessing from a checklist.
 5. Validate suspected issues with the smallest safe test or code-level proof.
 6. Separate facts, assumptions, and unknowns and reject weak false positives.

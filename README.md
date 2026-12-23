@@ -37,7 +37,18 @@ The skill is a directory containing `SKILL.md`. Install it using the skill mecha
 
 This repository uses plain Markdown and YAML frontmatter. It has no runtime dependencies, package manager, API key, browser, shell script, MCP server, or network requirement.
 
-### Host compatibility
+### Terminal installation
+
+Clone the repository with Git:
+
+```bash
+git clone https://github.com/jahjadaoud44-collab/bug-bounty.git
+cd bug-bounty
+```
+
+The skill is the `SKILL.md` file in this directory. Copy the complete `bug-bounty` directory into the skill directory used by your AI application, then reload that application if needed. The exact destination and invocation command depend on the application.
+
+## Host compatibility
 
 The skill is intended for instruction-based agent hosts such as Claude Code, Codex, Grok Build, and similar tools. Installation paths and invocation syntax are controlled by each host and may differ. Do not assume that a path or command from one host works on another.
 

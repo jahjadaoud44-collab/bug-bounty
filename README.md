@@ -1,28 +1,51 @@
 # bug-bounty
 
-An open-ended Agent Skill for authorized security reviews: understand the user's target, find and validate security bugs, produce useful findings, and fix confirmed issues when explicitly authorized.
+An open-ended Agent Skill for authorized security reviews. It helps an AI agent understand a security task, inspect the supplied target, validate real findings, explain the impact, and fix confirmed issues when the user explicitly authorizes changes.
 
-## Why this is more useful than “find bugs”
+It is designed for codebases, APIs, services, configurations, infrastructure, and other technical targets. The user describes the work in ordinary language; the skill does not require a fixed list of vulnerability keywords or command modes.
 
-A one-line prompt leaves the agent to improvise the scope, depth, evidence standard, and next action. Results often become a generic checklist or a list of theories.
+## What it does
 
-This skill adds a small, reusable operating contract instead of a closed vulnerability catalog:
+The skill gives the agent a repeatable security-review process:
 
-- reads the user's request as an ordinary investigation brief;
-- adapts to the actual language, framework, architecture, code, configuration, or product;
-- checks authorization and limits before active testing or changes;
-- follows attack surfaces and data/control flows instead of forcing fixed categories;
-- separates evidence, assumptions, and unknowns;
-- rejects common false positives and speculative impact;
-- reports findings in a consistent, reproducible format;
-- can implement and test a fix when the user authorizes changes;
-- never claims a test, fix, integration, or security result that did not occur.
+1. Understand the target and the requested investigation.
+2. Confirm authorization, scope, environment, and safety limits.
+3. Map the relevant attack surface, trust boundaries, and data flows.
+4. Investigate the implementation and evidence instead of guessing from a checklist.
+5. Validate suspected issues with the smallest safe test or code-level proof.
+6. Separate facts, assumptions, and unknowns and reject weak false positives.
+7. Report findings with status, evidence, impact, remediation, and limitations.
+8. Apply and test fixes only when changes are explicitly authorized.
 
-The skill is intentionally not a complete vulnerability encyclopedia. A fixed list would be incomplete and could make an agent ignore risks outside the list. The target, implementation evidence, and the user's brief determine which security questions matter.
+It is intentionally open-ended. A C++ parser, a Python service, a GraphQL API, a Kubernetes configuration, a payment workflow, and a legacy codebase may require completely different checks. The target and evidence determine what the agent investigates.
+
+## Why use it instead of a one-line prompt?
+
+“Find bugs in this code” does not define how the agent should handle scope, evidence, false positives, active testing, fixes, or reporting. The result can become a generic checklist or a list of theoretical risks.
+
+This skill supplies that missing operating process without pretending that a finite category list can cover every technology or vulnerability. It improves consistency and honesty; it does not guarantee that every bug will be found or replace a professional security assessment.
+
+## Installation
+
+The skill is a directory containing `SKILL.md`. Install it using the skill mechanism supported by your agent host:
+
+1. Download or clone this repository.
+2. Copy the repository directory, or its contents as required by the host, into the host's supported skills directory.
+3. Keep `SKILL.md` at the location where the host discovers skills.
+4. Restart or reload the host if it caches skills.
+5. Invoke the skill using the host's normal skill syntax.
+
+This repository uses plain Markdown and YAML frontmatter. It has no runtime dependencies, package manager, API key, browser, shell script, MCP server, or network requirement.
+
+### Host compatibility
+
+The skill is intended for instruction-based agent hosts such as Claude Code, Codex, Grok Build, and similar tools. Installation paths and invocation syntax are controlled by each host and may differ. Do not assume that a path or command from one host works on another.
+
+The repository itself does not install or register the skill automatically.
 
 ## Usage
 
-Invoke the skill and describe the work normally. No category keyword, mode, alias, or special syntax is required.
+Invoke `bug-bounty` using the host's normal syntax, then describe the task normally. For example:
 
 ```text
 /bug-bounty
@@ -39,46 +62,49 @@ Inspect this API for unauthorized data access, injection, and unsafe URL fetchin
 ```text
 /bug-bounty
 
-Audit this deployment configuration for security issues and propose a remediation plan.
+Audit this Kubernetes configuration for security issues and propose a remediation plan.
 ```
 
-The skill may ask for missing scope or authorization information. If the requested action is unclear, it should clarify rather than guess.
+The request can mention any language, framework, protocol, component, vulnerability concern, file, endpoint, or desired outcome. No category needs to be registered in advance. If authorization, scope, or the requested action is unclear, the agent should ask instead of guessing.
 
-## What it does
+## Safety boundary
 
-1. Understands the target and requested outcome.
-2. Establishes scope and safety limits.
-3. Maps the relevant attack surface and trust boundaries.
-4. Investigates security-relevant code, configuration, behavior, and architecture.
-5. Validates suspected issues with minimal safe evidence.
-6. Classifies results as `Confirmed`, `Potential`, `Not Reproduced`, or `Not Vulnerable in Tested Conditions`.
-7. Prioritizes impact and remediation.
-8. Applies and tests fixes only when authorized.
-9. Produces a report with evidence and limitations.
+Use the skill only on systems, code, accounts, and data that are explicitly authorized for assessment.
 
-## What it does not do
+The skill does not authorize:
 
-It does not authorize testing, guarantee security, replace a professional assessment, run destructive tests, perform denial-of-service/load testing by default, access unrelated accounts or systems, use discovered credentials, or invent proof. Host permissions and available tools determine what can actually be reviewed.
+- access to unrelated systems or accounts;
+- use of discovered credentials or secrets;
+- data exfiltration;
+- persistence, malware, or phishing;
+- destructive changes;
+- denial-of-service or unbounded load testing;
+- changes to production data without explicit authorization.
 
-## Supported hosts
+Performance investigations default to code, configuration, architecture, and existing telemetry review. Active testing must remain within the approved scope and use the minimum safe impact.
 
-The skill is plain Markdown with YAML frontmatter. It has no required model, API, browser, shell, MCP server, or network dependency. Copy the `bug-bounty/` directory into a host's supported skills directory. If a host has no skill discovery mechanism, use `SKILL.md` as project instructions.
+## Reporting behavior
 
-It is designed to be portable across Claude Code, Codex, Grok Build, and similar instruction-based agent hosts. Follow the installation convention of the selected host; this repository does not install itself.
+The agent should distinguish among:
 
-## Repository files
+- `Confirmed` — an authorized, reproducible security boundary failure with evidence;
+- `Potential` — a credible issue that lacks safe proof;
+- `Not Reproduced` — tested but not observed under recorded conditions;
+- `Not Vulnerable in Tested Conditions` — the tested boundary behaved securely within the stated limits.
+
+It should never invent requests, screenshots, test results, fixes, severity vectors, or platform integrations.
+
+## Repository contents
 
 | File | Purpose |
 |---|---|
-| `SKILL.md` | The complete skill: workflow, safety rules, validation, fixing, and reporting. |
-| `CONTRIBUTING.md` | Contribution rules that preserve the open-ended, evidence-based design. |
-| `SECURITY.md` | Reporting guidance for problems in this skill repository. |
+| `SKILL.md` | The complete skill instructions. |
+| `CONTRIBUTING.md` | Contribution rules for keeping the skill open-ended and safe. |
+| `SECURITY.md` | Reporting guidance for problems in this repository. |
 | `LICENSE` | MIT license. |
 
-## Standards
+## License
 
-The workflow may use OWASP, CWE, CVSS, NIST, language guidance, framework documentation, and program rules when relevant. These are references for reasoning, not a closed checklist or a compliance claim.
+This project is licensed under the MIT License. You may use, copy, modify, publish, and redistribute it, including in commercial products, provided that the license notice is preserved. The MIT License does **not** require asking for permission before commercial use.
 
-## Scope
-
-Use only on systems, code, and accounts that the user or program is authorized to assess. The repository contains guidance, not an exploit runner.
+That permissive license is intentional because it maximizes compatibility, reuse, downloads, forks, and adoption. If you require a non-commercial-only license or want commercial users to ask permission first, do not use MIT; replace it with a separately reviewed custom license before publishing. A non-commercial restriction is less compatible with common open-source tooling and will usually reduce adoption.
